@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="es-ES">
+  <info>
+    <title>APS – Superíndice con títulos (custom)</title>
+    <title-short>APS Superíndice</title-short>
+    <id>http://www.zotero.org/styles/aps-superindice-con-titulos</id>
+    <link href="http://www.zotero.org/styles/aps-superindice-con-titulos" rel="self"/>
+    <author>
+      <name>Custom GPT</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="physics"/>
+    <updated>2025-09-28T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <!-- GLOBAL OPTIONS -->
+  <macro name="author">
+    <names variable="author">
+      <name and="text" name-as-sort-order="all" sort-separator=", " delimiter=", " initialize-with=". " />
+      <label form="short" prefix=", " strip-periods="true"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="container-title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="editor">
+    <names variable="editor">
+      <name and="text" name-as-sort-order="all" sort-separator=", " delimiter=", " initialize-with=". " />
+      <label form="short" prefix=", " strip-periods="true"/>
+    </names>
+  </macro>
+
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="title-quoted">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper thesis report paper-conference chapter entry-encyclopedia entry-dictionary" match="any">
+        <text variable="title" quotes="true"/>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="container-title-short">
+    <text variable="container-title" form="short" strip-periods="false"/>
+  </macro>
+
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <number variable="edition" form="ordinal"/>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+
+  <macro name="publisher-place">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <!-- CITATION: superscript numeric -->
+  <citation collapse="citation-number" after-collapse-delimiter=", " delimiter=", ">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout vertical-align="sup">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+
+  <!-- BIBLIOGRAPHY LAYOUT -->
+  <bibliography et-al-min="6" et-al-use-first="5" entry-spacing="0" line-spacing="1" second-field-align="flush">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". " font-style="normal"/>
+      <group delimiter=", ">
+        <text macro="author"/>
+        <text macro="title-quoted"/>
+        <choose>
+          <!-- Journal article -->
+          <if type="article-journal">
+            <group delimiter=", ">
+              <text macro="container-title-short" font-style="italic"/>
+              <group>
+                <text variable="volume" font-weight="bold"/>
+                <text variable="page" prefix=", "/>
+              </group>
+              <group prefix="(" suffix=")">
+                <text macro="issued"/>
+              </group>
+            </group>
+          </if>
+
+          <!-- Chapter in book / conference paper in proceedings -->
+          <else-if type="chapter paper-conference" match="any">
+            <group delimiter=", ">
+              <group>
+                <text term="in" text-case="capitalize-first" font-style="italic"/>
+                <text variable="container-title" font-style="italic" prefix=" "/>
+              </group>
+              <group>
+                <text term="editor" text-case="capitalize-first" suffix=" "/>
+                <text macro="editor"/>
+              </group>
+              <text macro="publisher-place"/>
+              <group prefix="(" suffix=")">
+                <text macro="issued"/>
+              </group>
+              <label variable="page" form="short" suffix=" "/>
+              <text variable="page"/>
+            </group>
+          </else-if>
+
+          <!-- Book / monograph -->
+          <else-if type="book report">
+            <group delimiter=", ">
+              <group>
+                <text variable="title" font-style="italic"/>
+                <text macro="edition" prefix=", "/>
+              </group>
+              <text macro="publisher-place"/>
+              <group prefix="(" suffix=")">
+                <text macro="issued"/>
+              </group>
+            </group>
+          </else-if>
+
+          <!-- Thesis -->
+          <else-if type="thesis">
+            <group delimiter=", ">
+              <text macro="title-quoted"/>
+              <text variable="genre" text-case="capitalize-first"/>
+              <text variable="publisher"/>
+              <group prefix="(" suffix=")">
+                <text macro="issued"/>
+              </group>
+            </group>
+          </else-if>
+
+          <!-- Default fallback -->
+          <else>
+            <group delimiter=", ">
+              <text macro="container-title-short" font-style="italic"/>
+              <text variable="volume" font-weight="bold"/>
+              <text variable="page"/>
+              <group prefix="(" suffix=")">
+                <text macro="issued"/>
+              </group>
+            </group>
+          </else>
+        </choose>
+      </group>
+    </layout>
+  </bibliography>
+</style>
