@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="es-ES">
   <info>
-    <title>APS – Superíndice con títulos (custom, v2)</title>
-    <title-short>APS Superíndice v2</title-short>
-    <id>http://www.zotero.org/styles/aps-superindice-con-titulos-v2</id>
-    <link href="http://www.zotero.org/styles/aps-superindice-con-titulos-v2" rel="self"/>
+    <title>APS – Superíndice con títulos entre comillas (v3)</title>
+    <title-short>APS Superíndice v3</title-short>
+    <id>http://www.zotero.org/styles/aps-superindice-con-comillas-v3</id>
+    <link href="http://www.zotero.org/styles/aps-superindice-con-comillas-v3" rel="self"/>
     <author>
       <name>Custom GPT</name>
     </author>
@@ -37,10 +37,11 @@
     </date>
   </macro>
 
+  <!-- Force quotes around titles for articles/chapters/theses -->
   <macro name="title-quoted">
     <choose>
       <if type="article-journal article-magazine article-newspaper thesis report paper-conference chapter entry-encyclopedia entry-dictionary" match="any">
-        <text variable="title" quotes="true"/>
+        <text variable="title" prefix="“" suffix="”"/>
       </if>
       <else>
         <text variable="title"/>
@@ -95,11 +96,9 @@
           <if type="article-journal">
             <group delimiter=", ">
               <text macro="container-title-short" font-style="italic"/>
-              <group delimiter=", ">
-                <group>
-                  <text variable="volume" font-weight="bold"/>
-                  <text variable="page" prefix=", "/>
-                </group>
+              <group>
+                <text variable="volume" font-weight="bold"/>
+                <text variable="page" prefix=", "/>
               </group>
               <group prefix="(" suffix=")">
                 <text macro="issued-year"/>
